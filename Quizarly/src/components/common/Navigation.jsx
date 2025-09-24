@@ -1,43 +1,49 @@
 import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, User, LogOut } from "lucide-react";
+import quizarlyLogo from "../../assets/quizarly_logo_site.png";
 
-const Navigation = ({ currentPage, onPageChange, user, onLogout }) => {
+const Navigation = ({ user, onLogout }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <nav className="sticky top-0 z-50 bg-white shadow-lg border-b-2 border-purple-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <button
-              onClick={() => onPageChange("landing")}
-              className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent hover:scale-105 transition-transform"
-              aria-label="Go to homepage"
-            >
-              🎯 Quizarly
-            </button>
+            <Link to="/" aria-label="Go to homepage">
+              <img
+                src={quizarlyLogo}
+                alt="Quizarly Logo"
+                className="h-10 w-auto cursor-pointer"
+              />
+            </Link>
           </div>
 
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-4">
-              <button
-                onClick={() => onPageChange("explore")}
-                className="hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              <Link
+                to="/explore"
+                className="hover:text-purple-600 cursor-pointer px-3 py-2 rounded-md text-sm font-medium transition-colors"
               >
                 Explore Quizzes
-              </button>
-              <button
-                onClick={() => onPageChange("organizations")}
-                className="hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              </Link>
+              <Link
+                to="/organizations"
+                className="hover:text-purple-600 cursor-pointer px-3 py-2 rounded-md text-sm font-medium transition-colors"
               >
                 Organizations
-              </button>
-              <button className="hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+              </Link>
+              {/* <button className="hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
                 About Us
-              </button>
-              <button className="hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+              </button> */}
+              <Link
+                to="/pricing"
+                className="hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              >
                 Pricing
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -45,7 +51,7 @@ const Navigation = ({ currentPage, onPageChange, user, onLogout }) => {
             {user ? (
               <div className="flex items-center space-x-3">
                 <button
-                  onClick={() => onPageChange("dashboard")}
+                  onClick={() => navigate("/dashboard")}
                   className="flex items-center space-x-2 hover:text-purple-600"
                 >
                   <User size={20} />
@@ -61,24 +67,25 @@ const Navigation = ({ currentPage, onPageChange, user, onLogout }) => {
               </div>
             ) : (
               <>
-                <button
-                  onClick={() => onPageChange("login")}
-                  className="text-purple-600 hover:text-purple-700 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                <Link
+                  to="/login"
+                  className="text-purple-600 hover:text-purple-700 cursor-pointer px-3 py-2 rounded-md text-sm font-medium transition-colors"
                 >
                   Login
-                </button>
-                <button
-                  onClick={() => onPageChange("signup")}
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:shadow-lg transform hover:scale-105 transition-all"
+                </Link>
+                <Link
+                  to="/signup"
+                  className="cursor-pointer bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:shadow-lg transform hover:scale-105 transition-all"
                 >
                   Sign Up
-                </button>
+                </Link>
               </>
             )}
           </div>
 
           <div className="md:hidden">
             <button
+              className="cursor-pointer"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
@@ -92,65 +99,65 @@ const Navigation = ({ currentPage, onPageChange, user, onLogout }) => {
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-t">
           <div className="px-2 pt-2 pb-3 space-y-1">
-            <button
+            <Link
+              to="/explore"
               onClick={() => {
-                onPageChange("explore");
                 setMobileMenuOpen(false);
               }}
-              className="block px-3 py-2 text-base font-medium hover:text-purple-600 w-full text-left"
+              className="block px-3 py-2 text-base cursor-pointer font-medium hover:text-purple-600 w-full text-left"
             >
               Explore Quizzes
-            </button>
-            <button
+            </Link>
+            <Link
+              to="/organizations"
               onClick={() => {
-                onPageChange("organizations");
                 setMobileMenuOpen(false);
               }}
-              className="block px-3 py-2 text-base font-medium hover:text-purple-600 w-full text-left"
+              className="block px-3 py-2 cursor-pointer text-base font-medium hover:text-purple-600 w-full text-left"
             >
               Organizations
-            </button>
+            </Link>
             {user ? (
               <>
-                <button
+                <Link
+                  to="/dashboard"
                   onClick={() => {
-                    onPageChange("dashboard");
                     setMobileMenuOpen(false);
                   }}
                   className="block px-3 py-2 text-base font-medium hover:text-purple-600 w-full text-left"
                 >
                   Dashboard
-                </button>
+                </Link>
                 <button
                   onClick={() => {
                     onLogout();
                     setMobileMenuOpen(false);
                   }}
-                  className="block px-3 py-2 text-base font-medium text-red-600 w-full text-left"
+                  className="block px-3 py-2 text-base cursor-pointer font-medium text-red-600 w-full text-left"
                 >
                   Logout
                 </button>
               </>
             ) : (
               <>
-                <button
+                <Link
+                  to="/login"
                   onClick={() => {
-                    onPageChange("login");
                     setMobileMenuOpen(false);
                   }}
                   className="block px-3 py-2 text-base font-medium hover:text-purple-600 w-full text-left"
                 >
                   Login
-                </button>
-                <button
+                </Link>
+                <Link
+                  to="/signup"
                   onClick={() => {
-                    onPageChange("signup");
                     setMobileMenuOpen(false);
                   }}
-                  className="block px-3 py-2 text-base font-medium bg-purple-600 text-white rounded-md w-full text-left"
+                  className="block px-3 py-2 text-base cursor-pointer font-medium bg-purple-600 text-white rounded-md w-full text-left"
                 >
                   Sign Up
-                </button>
+                </Link>
               </>
             )}
           </div>

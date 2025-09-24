@@ -51,7 +51,7 @@ const LoginPage = ({ onLogin, onPageChange }) => {
         </div>
 
         <div className="flex space-x-2 mb-6">
-          <button
+          {/* <button
             onClick={() => setUserType("user")}
             className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${
               userType === "user"
@@ -60,7 +60,7 @@ const LoginPage = ({ onLogin, onPageChange }) => {
             }`}
           >
             Player
-          </button>
+          </button> */}
           <button
             onClick={() => setUserType("organization")}
             className={`flex-1 py-2 px-4 rounded-lg text-sm font-medium transition-colors ${

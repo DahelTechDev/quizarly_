@@ -13,7 +13,7 @@ const OrganizationsPage = ({ onPageChange }) => {
     },
     {
       id: 2,
-      name: "EduCenter",
+      name: "CRISSA",
       logo: "🎓",
       industry: "Education",
       verified: true,

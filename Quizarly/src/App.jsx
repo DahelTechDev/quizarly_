@@ -13,9 +13,17 @@ import QuizTaking from "./components/user/QuizTaking";
 import ExplorePage from "./components/user/Explore";
 import CreateQuizPage from "./components/shared/CreateQuiz";
 import OrganizationsPage from "./components/shared/Organizations";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import Footer from "./components/common/Footer";
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import QuizarlyPricingPage from "./components/common/PricingPage";
 
-function QuizarlyApp() {
+function AppContent() {
   const [currentPage, setCurrentPage] = useState("landing");
   const { user, guestQuizzesTaken, login, logout, incrementGuestQuiz } =
     useAuth();
@@ -163,16 +171,208 @@ function QuizarlyApp() {
   };
 
   return (
-    <div className="min-h-screen">
-      {!["quiz", "login", "signup"].includes(currentPage) && (
-        <Navigation
-          currentPage={currentPage}
-          onPageChange={setCurrentPage}
-          user={user}
-          onLogout={handleLogout}
-        />
-      )}
-      {renderCurrentPage()}
+    <div className="min-h-screen flex flex-col">
+      <Navigation user={user} onLogout={handleLogout} />
+      <main className="flex-grow">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <LandingPage
+                onPageChange={setCurrentPage}
+                onStartQuiz={handleStartQuiz}
+              />
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <LoginPage onLogin={handleLogin} onPageChange={setCurrentPage} />
+            }
+          />
+          <Route
+            path="/signup"
+            element={
+              <SignupPage onPageChange={setCurrentPage} onLogin={handleLogin} />
+            }
+          />
+          <Route path="/pricing" element={<QuizarlyPricingPage />} />
+          <Route
+            path="/organizations"
+            element={<OrganizationsPage onPageChange={setCurrentPage} />}
+          />
+          <Route
+            path="/explore"
+            element={
+              <ExplorePage
+                onPageChange={setCurrentPage}
+                onStartQuiz={handleStartQuiz}
+              />
+            }
+          />
+          <Route
+            path="/quiz"
+            element={
+              <QuizTaking
+                onFinish={handleFinishQuiz}
+                onBackToDashboard={handleBackToDashboard}
+              />
+            }
+          />
+
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <QuizDashboard
+                  user={user}
+                  onPageChange={setCurrentPage}
+                  onStartQuiz={handleStartQuiz}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/organization-dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <OrganizationDashboard
+                  user={user}
+                  onPageChange={setCurrentPage}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/moderator-dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <ModeratorDashboard user={user} onPageChange={setCurrentPage} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin-dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <AdminDashboard user={user} onPageChange={setCurrentPage} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/create"
+            element={
+              <ProtectedRoute user={user}>
+                <CreateQuizPage onPageChange={setCurrentPage} user={user} />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function QuizarlyApp() {
+  return (
+    <Router>
+      <AppLayout />
+    </Router>
+  );
+}
+
+function AppLayout() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { user, login, logout } = useAuth();
+
+  const handleLogin = (userData) => {
+    login(userData);
+    // Navigate to the correct dashboard
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
+  const pagesWithoutLayout = ["quiz", "login", "signup"];
+  const dashboardPages = [
+    "dashboard",
+    "orgDashboard",
+    "moderatorDashboard",
+    "adminDashboard",
+    "create",
+  ];
+
+  const showNavAndFooter = !pagesWithoutLayout.some((page) =>
+    location.pathname.includes(page)
+  );
+  const isDashboardPage = dashboardPages.some((page) =>
+    location.pathname.includes(page)
+  );
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      {showNavAndFooter && <Navigation user={user} onLogout={handleLogout} />}
+      <main className="flex-grow">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
+          <Route
+            path="/signup"
+            element={<SignupPage onLogin={handleLogin} />}
+          />
+          <Route path="/pricing" element={<QuizarlyPricingPage />} />
+          <Route path="/organizations" element={<OrganizationsPage />} />
+          <Route path="/explore" element={<ExplorePage />} />
+          <Route path="/quiz" element={<QuizTaking />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <QuizDashboard user={user} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/organization-dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <OrganizationDashboard user={user} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/moderator-dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <ModeratorDashboard user={user} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin-dashboard"
+            element={
+              <ProtectedRoute user={user}>
+                <AdminDashboard user={user} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/create"
+            element={
+              <ProtectedRoute user={user}>
+                <CreateQuizPage user={user} />
+              </ProtectedRoute>
+            }
+          />
+          {/* Default route */}
+          <Route path="*" element={<LandingPage />} />
+        </Routes>
+      </main>
+      {showNavAndFooter && !isDashboardPage && <Footer />}
     </div>
   );
 }

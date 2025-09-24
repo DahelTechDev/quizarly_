@@ -71,7 +71,7 @@ const SignupPage = ({ onPageChange, onLogin }) => {
                 : "text-gray-600 hover:bg-gray-100"
             }`}
           >
-            Player
+            Moderator
           </button>
           <button
             onClick={() =>
